@@ -5,7 +5,7 @@
   let { title, description, primaryCta }: CTABannerProps = $props();
 </script>
 
-<section class="py-24 bg-gradient-to-r from-indigo-600 to-indigo-700 relative overflow-hidden">
+<section class="py-24 bg-gradient-to-r from-indigo-600 to-indigo-700 relative overflow-hidden dark:from-indigo-700 dark:to-indigo-800">
   <!-- Decorative elements -->
   <div class="absolute inset-0 opacity-10">
     <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
@@ -19,7 +19,7 @@
       </h2>
       
       {#if description}
-        <p class="text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">
+        <p class="text-xl text-indigo-100 mb-10 max-w-2xl mx-auto dark:text-indigo-200">
           {description}
         </p>
       {/if}

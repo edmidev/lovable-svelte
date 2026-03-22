@@ -8,7 +8,7 @@
 <section class="section-padding bg-slate-900">
   <div class="container-max">
     <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 dark:text-slate-100">
         {title}
       </h2>
     </div>
@@ -21,7 +21,7 @@
             <Quote class="w-4 h-4 text-white" />
           </div>
           
-          <blockquote class="text-slate-300 text-lg leading-relaxed mb-8">
+          <blockquote class="text-slate-300 text-lg leading-relaxed mb-8 dark:text-slate-300">
             "{testimonial.quote}"
           </blockquote>
           
@@ -39,7 +39,7 @@
               </div>
             {/if}
             <div>
-              <p class="font-semibold text-white">
+              <p class="font-semibold text-white dark:text-white">
                 {testimonial.author}
               </p>
               <p class="text-slate-400 text-sm">

@@ -7,8 +7,17 @@
     @apply antialiased scroll-smooth;
   }
   
+  /* Dark mode root */
+  html.dark {
+    @apply bg-slate-900;
+  }
+  
   body {
     @apply text-slate-900 bg-white;
+  }
+  
+  html.dark body {
+    @apply bg-slate-900 text-slate-100;
   }
   
   /* Reduce motion for users who prefer it */

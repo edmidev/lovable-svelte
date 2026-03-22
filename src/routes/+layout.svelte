@@ -1,7 +1,13 @@
 <script lang="ts">
   import '../app.css';
+  import { onMount } from 'svelte';
+  import { themeStore } from '$lib/stores/theme.svelte';
   
   let { children } = $props();
+  
+  onMount(() => {
+    themeStore.init();
+  });
 </script>
 
 <!-- Skip to main content link for accessibility -->
@@ -26,12 +32,24 @@
     background: #f1f5f9;
   }
   
+  :global(html.dark ::-webkit-scrollbar-track) {
+    background: #1e293b;
+  }
+  
   :global(::-webkit-scrollbar-thumb) {
     background: #94a3b8;
     border-radius: 5px;
   }
   
+  :global(html.dark ::-webkit-scrollbar-thumb) {
+    background: #475569;
+  }
+  
   :global(::-webkit-scrollbar-thumb:hover) {
+    background: #64748b;
+  }
+  
+  :global(html.dark ::-webkit-scrollbar-thumb:hover) {
     background: #64748b;
   }
   

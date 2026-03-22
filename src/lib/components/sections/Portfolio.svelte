@@ -24,14 +24,14 @@
   }
 </script>
 
-<section id="proyectos" class="section-padding bg-slate-50">
+<section id="proyectos" class="section-padding bg-slate-50 dark:bg-slate-800/50">
   <div class="container-max">
     <div class="text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 dark:text-slate-100">
         {title}
       </h2>
       {#if subtitle}
-        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto dark:text-slate-300">
           {subtitle}
         </p>
       {/if}
@@ -45,7 +45,7 @@
             onclick={() => activeCategory = category}
             class="px-4 py-2 rounded-full text-sm font-medium transition-colors {activeCategory === category
               ? 'bg-indigo-600 text-white'
-              : 'bg-white text-slate-600 hover:bg-slate-100'}"
+              : 'bg-white text-slate-600 hover:bg-slate-100 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600'}"
           >
             {category}
           </button>
@@ -57,7 +57,7 @@
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       {#each filteredProjects as project (project.id)}
         <div 
-          class="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer"
+          class="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer dark:bg-slate-800"
           onclick={() => openModal(project)}
           role="button"
           tabindex="0"
@@ -92,7 +92,7 @@
 {#if selectedProject}
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div 
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-sm"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-sm dark:bg-black/80"
     onclick={closeModal}
     onkeydown={(e) => e.key === 'Escape' && closeModal()}
     role="dialog"
@@ -103,7 +103,7 @@
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div 
-      class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto"
+      class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto dark:bg-slate-800"
       onclick={(e) => e.stopPropagation()}
     >
       <img 
@@ -112,20 +112,20 @@
         class="w-full h-64 md:h-80 object-cover rounded-t-2xl"
       />
       <div class="p-8">
-        <span class="text-sm font-medium text-indigo-600 uppercase tracking-wider">
+        <span class="text-sm font-medium text-indigo-600 uppercase tracking-wider dark:text-indigo-300">
           {selectedProject.category}
         </span>
-        <h3 id="modal-title" class="text-2xl font-bold text-slate-900 mt-2 mb-4">
+        <h3 id="modal-title" class="text-2xl font-bold text-slate-900 mt-2 mb-4 dark:text-slate-100">
           {selectedProject.title}
         </h3>
         {#if selectedProject.description}
-          <p class="text-slate-600 mb-6">
+          <p class="text-slate-600 mb-6 dark:text-slate-300">
             {selectedProject.description}
           </p>
         {/if}
         <div class="flex flex-wrap gap-2 mb-6">
           {#each selectedProject.tags as tag}
-            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-sm rounded-full">
+            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-sm rounded-full dark:bg-slate-700 dark:text-slate-300">
               {tag}
             </span>
           {/each}

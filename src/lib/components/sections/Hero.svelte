@@ -4,19 +4,19 @@
   let { headline, subheadline, primaryCta, secondaryCta, badge }: HeroProps = $props();
 </script>
 
-<section class="min-h-screen flex items-center pt-20 bg-gradient-to-b from-slate-50 to-white">
+<section class="min-h-screen flex items-center pt-20 bg-gradient-to-b from-slate-50 to-white dark:from-slate-900 dark:to-slate-900">
   <div class="container-max text-center">
     {#if badge}
-      <span class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 text-sm font-semibold rounded-full mb-6">
+      <span class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 text-sm font-semibold rounded-full mb-6 dark:bg-indigo-900/50 dark:text-indigo-300">
         {badge}
       </span>
     {/if}
     
-    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight mb-6 max-w-4xl mx-auto">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 tracking-tight mb-6 max-w-4xl mx-auto dark:text-slate-100">
       {headline}
     </h1>
     
-    <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+    <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed dark:text-slate-300">
       {subheadline}
     </p>
     

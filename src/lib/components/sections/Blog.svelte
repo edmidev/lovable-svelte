@@ -5,14 +5,14 @@
   let { title, subtitle, posts }: BlogProps = $props();
 </script>
 
-<section id="blog" class="section-padding bg-slate-50">
+<section id="blog" class="section-padding bg-slate-50 dark:bg-slate-800/50">
   <div class="container-max">
     <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 dark:text-slate-100">
         {title}
       </h2>
       {#if subtitle}
-        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto dark:text-slate-300">
           {subtitle}
         </p>
       {/if}
@@ -20,7 +20,7 @@
     
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       {#each posts as post}
-        <article class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+        <article class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group dark:bg-slate-800 dark:hover:bg-slate-750">
           <div class="relative overflow-hidden">
             <img 
               src={post.image} 
@@ -34,22 +34,22 @@
           </div>
           
           <div class="p-6">
-            <div class="flex items-center gap-2 text-slate-500 text-sm mb-3">
+            <div class="flex items-center gap-2 text-slate-500 text-sm mb-3 dark:text-slate-400">
               <Calendar class="w-4 h-4" />
               <time>{post.date}</time>
             </div>
             
-            <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
+            <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors dark:text-slate-100">
               {post.title}
             </h3>
             
-            <p class="text-slate-600 mb-4 line-clamp-2">
+            <p class="text-slate-600 mb-4 line-clamp-2 dark:text-slate-300">
               {post.excerpt}
             </p>
             
             <a 
               href="#"
-              class="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:gap-3 transition-all"
+              class="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:gap-3 transition-all dark:text-indigo-400"
             >
               Leer más
               <ArrowRight class="w-4 h-4" />
