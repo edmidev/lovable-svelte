@@ -39,7 +39,7 @@
               <time>{post.date}</time>
             </div>
             
-            <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors dark:text-slate-100">
+            <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors dark:text-slate-100 dark:group-hover:text-indigo-400">
               {post.title}
             </h3>
             

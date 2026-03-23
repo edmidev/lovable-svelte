@@ -36,7 +36,7 @@
           </button>
           
           {#if openId === faq.id}
-            <div class="px-6 pb-6">
+            <div class="px-6 pb-6 bg-white dark:bg-slate-800">
               <p class="text-slate-600 leading-relaxed dark:text-slate-300">
                 {faq.answer}
               </p>

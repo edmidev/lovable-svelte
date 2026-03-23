@@ -44,8 +44,8 @@
           <ul class="space-y-4 mb-8">
             {#each plan.features as feature}
               <li class="flex items-start gap-3">
-                <div class="w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <Check class="w-3 h-3 text-emerald-600" />
+                <div class="w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 dark:bg-emerald-900/30">
+                  <Check class="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <span class="text-slate-600 dark:text-slate-300">
                   {feature}

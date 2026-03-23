@@ -32,9 +32,7 @@
         <div class="text-center">
           <div class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2">
             {#if visible}
-              <span class="inline-block animate-count" data-target={stat.value}>
-                {stat.value}
-              </span>
+              <span class="inline-block animate-count">{stat.value}</span>
             {:else}
               0
             {/if}
@@ -56,7 +54,6 @@
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  
   .animate-count {
     animation: countUp 0.6s ease-out forwards;
   }

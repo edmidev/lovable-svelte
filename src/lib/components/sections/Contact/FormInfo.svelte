@@ -196,20 +196,6 @@
           </div>
         </div>
         
-        <!-- Map placeholder -->
-        <div class="rounded-2xl overflow-hidden shadow-lg h-64 bg-slate-200">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.070440774889!2d-58.3816!3d-34.6037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDM2JzE3LjAiUyA1OMKwMjMnNTQuNCJX!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus"
-            width="100%"
-            height="100%"
-            class="border-0"
-            allowfullscreen
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Ubicación de Francis Agency"
-          ></iframe>
-        </div>
-        
         <!-- Office hours -->
         <div class="bg-indigo-50 rounded-2xl p-6 dark:bg-indigo-900/20">
           <h4 class="font-bold text-slate-900 mb-3 dark:text-slate-100">Horario de atención</h4>

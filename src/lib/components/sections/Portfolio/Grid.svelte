@@ -27,17 +27,16 @@
 <section id="proyectos" class="section-padding bg-slate-50 dark:bg-slate-800/50">
   <div class="container-max">
     <div class="text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 dark:text-slate-100">
+      <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">
         {title}
       </h2>
       {#if subtitle}
-        <p class="text-lg text-slate-600 max-w-2xl mx-auto dark:text-slate-300">
+        <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
           {subtitle}
         </p>
       {/if}
     </div>
     
-    <!-- Category Filters -->
     {#if categories}
       <div class="flex flex-wrap justify-center gap-2 mb-12">
         {#each categories as category}
@@ -45,7 +44,7 @@
             onclick={() => activeCategory = category}
             class="px-4 py-2 rounded-full text-sm font-medium transition-colors {activeCategory === category
               ? 'bg-indigo-600 text-white'
-              : 'bg-white text-slate-600 hover:bg-slate-100 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600'}"
+              : 'bg-white dark:bg-slate-700 dark:text-slate-300 text-slate-600 hover:bg-slate-100'}"
           >
             {category}
           </button>
@@ -53,11 +52,10 @@
       </div>
     {/if}
     
-    <!-- Projects Grid -->
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
       {#each filteredProjects as project (project.id)}
         <div 
-          class="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer dark:bg-slate-800"
+          class="group relative overflow-hidden rounded-2xl bg-white dark:bg-slate-800 shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer"
           onclick={() => openModal(project)}
           role="button"
           tabindex="0"
@@ -77,9 +75,6 @@
               <h3 class="text-xl font-bold text-white mt-1">
                 {project.title}
               </h3>
-              <p class="text-slate-300 text-sm mt-2">
-                Ver proyecto 
-              </p>
             </div>
           </div>
         </div>
@@ -88,22 +83,17 @@
   </div>
 </section>
 
-<!-- Project Modal -->
 {#if selectedProject}
-  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div 
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/90 backdrop-blur-sm dark:bg-black/80"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
     onclick={closeModal}
-    onkeydown={(e) => e.key === 'Escape' && closeModal()}
     role="dialog"
     aria-modal="true"
-    aria-labelledby="modal-title"
+    onkeydown={(e) => e.key === 'Escape' && closeModal()}
     tabindex="-1"
   >
-    <!-- svelte-ignore a11y_click_events_have_key_events -->
-    <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div 
-      class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto dark:bg-slate-800"
+      class="bg-white dark:bg-slate-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto"
       onclick={(e) => e.stopPropagation()}
     >
       <img 
@@ -112,27 +102,27 @@
         class="w-full h-64 md:h-80 object-cover rounded-t-2xl"
       />
       <div class="p-8">
-        <span class="text-sm font-medium text-indigo-600 uppercase tracking-wider dark:text-indigo-300">
+        <span class="text-sm font-medium text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
           {selectedProject.category}
         </span>
-        <h3 id="modal-title" class="text-2xl font-bold text-slate-900 mt-2 mb-4 dark:text-slate-100">
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-2 mb-4">
           {selectedProject.title}
         </h3>
         {#if selectedProject.description}
-          <p class="text-slate-600 mb-6 dark:text-slate-300">
+          <p class="text-slate-600 dark:text-slate-300 mb-6">
             {selectedProject.description}
           </p>
         {/if}
         <div class="flex flex-wrap gap-2 mb-6">
           {#each selectedProject.tags as tag}
-            <span class="px-3 py-1 bg-slate-100 text-slate-600 text-sm rounded-full dark:bg-slate-700 dark:text-slate-300">
+            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-sm rounded-full">
               {tag}
             </span>
           {/each}
         </div>
         <button
           onclick={closeModal}
-          class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white font-medium rounded-lg hover:bg-slate-800 transition-colors"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium rounded-lg hover:bg-slate-800 transition-colors"
         >
           <X class="w-5 h-5" />
           Cerrar

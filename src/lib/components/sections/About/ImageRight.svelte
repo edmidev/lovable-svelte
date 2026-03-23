@@ -1,25 +1,14 @@
 <script lang="ts">
   import type { AboutProps } from '$lib/types';
   
-  let { title, content, image, imagePosition = 'right' }: AboutProps = $props();
+  let { title, content, image }: AboutProps = $props();
 </script>
 
 <section id="nosotros" class="section-padding bg-white dark:bg-slate-900">
   <div class="container-max">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-      {#if imagePosition === 'left' && image}
-        <div class="order-2 lg:order-1">
-          <img 
-            src={image} 
-            alt={title}
-            class="rounded-2xl shadow-2xl w-full"
-            loading="lazy"
-          />
-        </div>
-      {/if}
-      
-      <div class="{imagePosition === 'left' ? 'order-1 lg:order-2' : ''}">
-        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6 dark:text-slate-100">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100 mb-6">
           {title}
         </h2>
         <div class="prose prose-lg text-slate-600 dark:text-slate-300">
@@ -29,14 +18,24 @@
         </div>
       </div>
       
-      {#if imagePosition === 'right' && image}
-        <div class="order-3">
+      {#if image}
+        <div>
           <img 
             src={image} 
             alt={title}
             class="rounded-2xl shadow-2xl w-full"
             loading="lazy"
           />
+        </div>
+      {:else}
+        <div class="relative">
+          <img 
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop" 
+            alt="About us"
+            class="rounded-2xl shadow-2xl w-full"
+            loading="lazy"
+          />
+          <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-indigo-600 rounded-xl -z-10"></div>
         </div>
       {/if}
     </div>
